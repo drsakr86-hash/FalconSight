@@ -1,0 +1,4 @@
+project_id = "falconsight"
+
+[functions.narrative]
+verify_jwt = true
