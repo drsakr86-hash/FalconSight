@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { OUTPUT_SCHEMA, SYSTEM } from './prompt.ts';
+import { NarrativeError, writeNarrative } from './write.ts';
 
 export interface Env { supabaseUrl: string; anonKey: string; origin: string; model: string }
 
@@ -29,18 +29,9 @@ export async function handle(req: Request, env: Env, claude: Anthropic, fetcher:
   if ((await quota.json()) !== true) return reply(429, { error: 'The clinic has used its monthly AI limit.' });
 
   try {
-    const msg = await claude.messages.create({
-      model: env.model,
-      max_tokens: 16000,
-      system: SYSTEM,
-      output_config: { effort: 'medium', format: { type: 'json_schema', schema: OUTPUT_SCHEMA } },
-      messages: [{ role: 'user', content: `Findings:\n${findings}` }],
-    });
-    // Anything else (refusal, cut off, schema failure) is not a complete narrative.
-    if (msg.stop_reason !== 'end_turn') return reply(502, { error: msg.stop_reason === 'refusal' ? 'The model declined to write this text. Please write it yourself.' : 'The text was not completed. Please try again.' });
-    const text = msg.content.flatMap(b => (b.type === 'text' ? [b.text] : [])).join('');
-    return reply(200, JSON.parse(text));
+    return reply(200, await writeNarrative(claude, env.model, findings));
   } catch (e) {
+    if (e instanceof NarrativeError) return reply(502, { error: e.message });
     console.error('narrative failed', e instanceof Anthropic.APIError ? e.status : (e as Error).name); // never the content
     if (e instanceof Anthropic.RateLimitError) return reply(503, { error: 'The AI service is busy. Please try again in a minute.' });
     return reply(502, { error: 'The AI service did not answer correctly. Please try again.' });

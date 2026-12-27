@@ -19,8 +19,8 @@ async function page(opts = {}, before) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true, ...opts });
   const p = await ctx.newPage();
   p.on('pageerror', e => problems.push(e.message));
-  p.on('console', m => { if (m.type() === 'error' && !p.offline) problems.push(m.text()); });
-  p.on('request', r => { if (!r.url().startsWith(URL_) && !/^(data|blob):/.test(r.url())) problems.push(`outside request: ${r.url()}`); });
+  p.on('console', m => { if (m.type() === 'error' && !p.offline && !(p.ai && /status of 401/.test(m.text()))) problems.push(m.text()); });
+  p.on('request', r => { if (!r.url().startsWith(URL_) && !(p.ai && r.url().startsWith('https://api.anthropic.com/')) && !/^(data|blob):/.test(r.url())) problems.push(`outside request: ${r.url()}`); });
   if (before) await p.addInitScript(before);
   await p.goto(URL_); await p.waitForSelector('h1');
   return p;
@@ -112,6 +112,31 @@ test('narrative needs clean text and confirmation, and falls back when findings 
   await p.context().close();
 });
 
+test('AI writing: own key, no identity sent, errors explained, answer still checked', async () => {
+  const p = await page(); p.ai = true;
+  const sent = []; let reply;
+  await p.route('https://api.anthropic.com/**', async route => {
+    const q = route.request();
+    const h = await q.allHeaders();
+    if (q.method() === 'POST') sent.push({ key: h['x-api-key'], body: q.postData() });
+    await route.fulfill({ status: reply[0], headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': q.headers()['access-control-request-headers'] ?? '*' }, contentType: 'application/json', body: JSON.stringify(reply[1]) });
+  });
+  const answer = text => [200, { id: 'm', type: 'message', role: 'assistant', model: 'x', stop_reason: 'end_turn', usage: { input_tokens: 1, output_tokens: 1 }, content: [{ type: 'text', text: JSON.stringify({ sections: [{ study: 'oct', text }], impression: '', recommendations: '' }) }] }];
+  await act(p, 'new'); await p.fill('[data-meta="patient.name"]', 'Secret Person'); await p.fill('[data-meta="patient.mrn"]', '98765'); await act(p, 'lat', 'OD'); await act(p, 'study', 'oct');
+  await p.fill('[data-id=octCMT_OD]', '412'); await p.fill('[data-id=octFinalDiagnosis_OD]', 'Secret has oedema');
+  await act(p, 'tab', 'report');
+  const toast = re => p.waitForFunction(s => new RegExp(s).test(document.querySelector('#toast').textContent), re);
+  reply = [401, { type: 'error', error: { type: 'authentication_error', message: 'invalid x-api-key' } }];
+  await act(p, 'ai'); await p.fill('#dlg [name=k]', ' sk-ant-e2e-key1 '); await okDialog(p); await toast('did not accept');
+  reply = answer('OD CMT is 412 µm with drusen.');
+  await act(p, 'ai'); await p.waitForFunction(() => /412/.test(document.querySelector('#narr')?.value ?? ''));
+  assert.equal(await p.locator('.flagOk').count(), 1, 'the added finding is flagged');
+  assert.equal(sent.at(-1).key, 'sk-ant-e2e-key1'); assert.doesNotMatch(sent.map(x => x.body).join(), /Secret|Person|98765/); assert.match(sent.at(-1).body, /412/);
+  await saved(p); await p.reload(); await p.waitForSelector('.reports'); await act(p, 'settings'); assert.match(await p.innerText('main'), /ending in key1/);
+  await act(p, 'aiKeyOff'); await p.waitForFunction(() => /No API key/.test(document.querySelector('main').innerText));
+  await p.context().close();
+});
+
 test('old reports are imported and the API key is removed', async () => {
   const p = await page({}, () => {
     if (localStorage.seeded) return; localStorage.seeded = 1;
@@ -185,7 +210,8 @@ test('print shows only the report', async () => {
 });
 
 let failed = 0;
-const queue = [...tests];
+const chosen = tests.filter(t => !process.argv[2] || t[0].includes(process.argv[2]));
+const queue = [...chosen];
 await Promise.all(Array.from({ length: 4 }, async () => {
   for (let t; (t = queue.shift());) {
     try { await t[1](); console.log(`✓ ${t[0]}`); } catch (e) { failed++; console.log(`✗ ${t[0]}\n${e.stack}`); }
@@ -194,4 +220,4 @@ await Promise.all(Array.from({ length: 4 }, async () => {
 await browser.close(); server.close();
 assert.equal(failed, 0, `${failed} failed`);
 assert.deepEqual(problems, [], 'errors or outside requests');
-console.log(`${tests.length} passed`);
+console.log(`${chosen.length} passed`);

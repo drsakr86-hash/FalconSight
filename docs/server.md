@@ -1,10 +1,12 @@
 # Server (not deployed)
 
+**Decision (27 December 2026): patient data stays on the device.** So this server is not needed: AI writing uses the doctor's own key from the browser. The code is kept in case several devices ever need to share reports.
+
 The app works without a server. The code in `supabase/` is ready for one, but **nothing has been deployed and the app does not send reports to it yet**. Reports stay on the device.
 
-## Decide first
+## Decide before ever using it
 
-1. Where patient data may be stored, with a legal opinion on the Egyptian Personal Data Protection Law (No. 151 of 2020), including storage abroad and sending de-identified findings to an AI provider.
+1. Where patient data may be stored outside the device, with a legal opinion on the Egyptian Personal Data Protection Law (No. 151 of 2020), including storage abroad and sending de-identified findings to an AI provider.
 2. Who pays for hosting, and who holds the administrator account.
 
 ## What is written
@@ -19,10 +21,9 @@ The app works without a server. The code in `supabase/` is ready for one, but **
 
 Moving reports between the app and the server, creating accounts from the app, and a scheduled off-site backup. These depend on the decisions above.
 
-## Turning on only the AI text
+## Turning on the AI function
 
 1. Create a Supabase project and run `supabase db push`. Turn off public sign-up. Turn on two-step sign-in.
 2. Create the first clinic and its members in the SQL editor.
 3. `supabase secrets set ANTHROPIC_API_KEY=… APP_ORIGIN=https://<your page's origin>` (optional: `AI_MODEL`, default `claude-haiku-5-5`), then `supabase functions deploy narrative`.
-4. Build the page with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` set, and set the same values in CI so its build matches.
-5. Before using it for patients, compare its text with the findings of at least 30 cases of different kinds.
+4. Add sign-in and a call to the function in `src/ai/client.ts`, and allow the server's address in `scripts/publish.mjs`.

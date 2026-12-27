@@ -1,6 +1,6 @@
 import '../styles.css';
-import { copyPrompt } from '../ai/prompt';
-import { requestNarrative, serverReady, signIn, signedIn } from '../ai/client';
+import { copyPrompt, findingsText } from '../ai/prompt';
+import { requestNarrative } from '../ai/client';
 import { verifyNarrative } from '../ai/verify';
 import { exportBackup, importBackup } from '../core/backup';
 import { compareVisits, previousVisits } from '../core/compare';
@@ -23,6 +23,7 @@ type Tab = 'entry' | 'report' | 'patient' | 'compare';
 
 let store: Store;
 let settings: Settings;
+let aiKey = '';
 let all: Report[] = [];
 let cur: Report | null = null;
 let tab: Tab = 'entry';
@@ -139,8 +140,9 @@ function narrativePanel(r: Report): Raw | '' {
   if (r.status === 'final') return '';
   return html`<section class="card no-print"><h2>📝 Narrative (optional)</h2>
     ${r.narrative ? html`<p>Approved and printed in the report.</p><button class="btn" data-act="narrOff">Remove from the report</button>` : html`
-    <p class="muted">${serverReady() ? 'The recorded findings are sent without the patient’s name, file number, dates or doctors.' : 'Copy the prompt, paste it into the assistant you use, then paste the answer here. The prompt does not contain the patient’s name, file number, dates or doctors. Read it before you send it.'}</p>
-    <div class="row">${serverReady() && html`<button class="btn teal" data-act="ai">Write from findings</button>`}<button class="btn" data-act="copyPrompt">Copy prompt</button></div>
+    <p class="muted">“Write with AI” sends the recorded findings to Anthropic, without the patient’s name, file number, dates or doctors.${!aiKey && ' It needs your Anthropic API key, which you add once.'}</p>
+    <details><summary>See exactly what is sent</summary><pre class="sent">${findingsText(r)}</pre></details>
+    <div class="row"><button class="btn teal" data-act="ai">✨ Write with AI</button><button class="btn" data-act="copyPrompt">Copy prompt for another assistant</button></div>
     <label for="narr">Text</label><textarea id="narr" rows="10">${r.narrativeDraft ?? ''}</textarea><div id="flags"></div>
     <label class="ck"><input type="checkbox" id="narrOk"> I have read this text and it matches the findings.</label>
     <div class="actions"><button class="btn primary" data-act="narrOn">Add to the report</button></div>`}</section>`;
@@ -171,6 +173,7 @@ function settingsView() {
     <section class="card"><h2>Report header</h2><div class="grid"><div class="field"><label for="s1">Clinic name</label><input id="s1" data-set="clinicName" value="${s.clinicName}"></div><div class="field wide2"><label for="s2">Address / phone</label><input id="s2" data-set="clinicInfo" value="${s.clinicInfo}"></div>${pic('logo', 'Logo')}${pic('signature', 'Signature and stamp (printed on final reports only)')}</div></section>
     <section class="card"><h2>Doctors</h2><div class="grid"><div class="field"><label for="s3">Reporting ophthalmologists (one per line)</label><textarea id="s3" rows="8" data-list="clinicians">${s.clinicians.join('\n')}</textarea></div><div class="field"><label for="s4">Referring physicians (one per line)</label><textarea id="s4" rows="8" data-list="referring">${s.referring.join('\n')}</textarea></div></div></section>
     <section class="card"><h2>Backup</h2><p>Reports are stored only in this browser. Anyone who can use this computer account can open them. A backup file is encrypted with your password; without the password it cannot be opened by anyone.</p><div class="row"><button class="btn primary" data-act="export">Export backup</button><label class="btn filebtn">Import backup<input type="file" accept=".json" id="impFile"></label></div></section>
+    <section class="card"><h2>AI writing</h2><p>${aiKey ? html`An Anthropic API key ending in <b>${aiKey.slice(-4)}</b> is in use.` : 'No API key. AI writing is off until you add one.'}</p><div class="row"><button class="btn" data-act="aiKey">${aiKey ? 'Change key' : 'Add key'}</button>${aiKey && html`<button class="btn danger" data-act="aiKeyOff">Remove key</button>`}</div></section>
     ${legacy && html`<section class="card"><h2>Copy from the old version</h2><p>The old version’s reports are still kept, unencrypted, as a safety copy. Delete them once you have checked the imported reports and made a backup.</p><button class="btn danger" data-act="delLegacy">Delete the old copy</button></section>`}`);
 }
 async function doExport() {
@@ -189,6 +192,17 @@ async function doImport(file: File) {
   const { reports, invalid } = await importBackup(await file.text(), v.a);
   const m = await store.merge(reports);
   toast(`${m.added} added, ${m.updated} updated, ${m.kept} already up to date${invalid ? `, ${invalid} unreadable` : ''}.`);
+}
+
+async function askKey(): Promise<boolean> {
+  const v = await dialog('Anthropic API key', html`<p>Create a key at <b>platform.claude.com</b> and set a monthly spending limit there. Each text is charged to your Anthropic account.</p>
+    <label>API key<input type="password" name="k" required autocomplete="off" pattern="\\s*sk-ant-\\S+\\s*" title="The key starts with sk-ant-"></label>
+    <label class="ck"><input type="checkbox" name="keep" checked> Remember it on this device. Untick on a shared computer: anyone who opens this browser could use the key.</label>
+    <p class="muted">The key is sent only to Anthropic. It is not included in backups.</p>`, 'Save');
+  if (!v) return false;
+  aiKey = v.k.trim();
+  await store.saveAiKey(v.keep ? aiKey : '');
+  return true;
 }
 
 // ---------------------------------------------------------------- actions
@@ -253,15 +267,11 @@ const actions: Record<string, (v: string, el: HTMLElement) => unknown> = {
   copyPrompt: () => clip(copyPrompt(cur!), 'Prompt copied, without the patient’s identity.'),
   print: () => window.print(),
   ai: async (_v, el) => {
-    if (!signedIn()) {
-      const v = await dialog('Sign in', html`<label>Email<input type="email" name="e" required autocomplete="username"></label><label>Password<input type="password" name="p" required autocomplete="current-password"></label>`, 'Sign in');
-      if (!v) return;
-      await signIn(v.e, v.p);
-    }
+    if (!aiKey && !(await askKey())) return;
     const r = cur!;
     (el as HTMLButtonElement).disabled = true; el.textContent = 'Writing…';
     try {
-      const before = JSON.stringify(r.values), t = await requestNarrative(r);
+      const before = JSON.stringify(r.values), t = await requestNarrative(r, aiKey);
       if (JSON.stringify(r.values) !== before) return toast('The findings changed while the text was being written. Please try again.');
       r.narrativeDraft = t; log(r, 'narrative drafted by AI');
       if (cur === r) changed(); else await store.put(r); // the doctor may have moved to another patient
@@ -277,6 +287,8 @@ const actions: Record<string, (v: string, el: HTMLElement) => unknown> = {
     delete r.narrativeDraft; log(r, `narrative approved${n ? ` with ${n} item(s) accepted by the doctor` : ''}`); changed(); pane();
   },
   narrOff: () => { cur!.narrativeDraft = cur!.narrative!.text; delete cur!.narrative; changed(); pane(); },
+  aiKey: async () => { if (await askKey()) { settingsView(); toast('Key saved.'); } },
+  aiKeyOff: async () => { aiKey = ''; await store.saveAiKey(''); settingsView(); toast('Key removed from this device.'); },
   export: doExport,
   picOff: async v => { settings[v as 'logo'] = ''; await store.saveSettings(settings); settingsView(); },
   delLegacy: async () => { if (await confirmBox('Delete the old copy', 'The old version’s copy will be deleted from this browser. The imported reports stay.', 'Delete', true)) { for (const k of [LEGACY_REPORTS, LEGACY_DRAFT, LEGACY_DOCTORS, LEGACY_CLINICIANS]) localStorage.removeItem(k); settingsView(); } },
@@ -359,10 +371,11 @@ async function start() {
   }
   const m = await store.migrate(localStorage);
   settings = await store.settings();
+  aiKey = await store.aiKey();
   document.body.classList.toggle('dark', settings.dark);
   await home();
   if (m?.imported) await dialog('Reports from the old version', html`<p>${m.imported} report(s) were imported${m.skipped > 0 && ` and ${m.skipped} could not be read`}. The old version saved untouched fields as “normal” and did not save some fields, so check each one before you approve it.</p>`, '');
-  if (m?.hadKey) await dialog('API key removed', html`<p>The old version kept your Anthropic API key in this browser and could send it through a third-party proxy. It was removed from here. If you used “AI Report”, delete that key in your Anthropic account and create a new one.</p>`, '');
+  if (m?.hadKey) await dialog('API key removed', html`<p>The old version kept your Anthropic API key in this browser and could send it through a third-party proxy. It was removed from here. If you used “AI Report”, delete that key in your Anthropic account, create a new one and add it in Settings.</p>`, '');
   void navigator.storage?.persist?.();
   if (location.protocol === 'https:') navigator.serviceWorker?.register('./sw.js').catch(() => undefined);
 }

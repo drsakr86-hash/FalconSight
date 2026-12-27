@@ -1,34 +1,32 @@
+import Anthropic from '@anthropic-ai/sdk';
+import { MODEL, type NarrativeJson, NarrativeError, writeNarrative } from '../../supabase/functions/narrative/write.ts';
 import type { Report } from '../core/report';
 import { study } from '../core/schema';
 import { findingsText } from './prompt';
 
-/** Set at build time once a server exists. Both values are public by design;
- *  the Anthropic key stays on the server. */
-export const SERVER = { url: (import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? '', anonKey: (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) ?? '' };
-export const serverReady = () => !!SERVER.url && !!SERVER.anonKey;
-
-let token = ''; // kept in memory only: closing the page signs out
-
-export const signedIn = () => !!token;
-export async function signIn(email: string, password: string): Promise<void> {
-  const res = await fetch(`${SERVER.url}/auth/v1/token?grant_type=password`, {
-    method: 'POST', headers: { 'content-type': 'application/json', apikey: SERVER.anonKey }, body: JSON.stringify({ email, password }),
-  });
-  if (!res.ok) throw new Error('Sign-in failed. Check the email and password.');
-  token = ((await res.json()) as { access_token: string }).access_token;
+/** Sends the findings from this browser straight to Anthropic with the doctor's own key.
+ *  Nothing passes through another server. */
+export async function requestNarrative(r: Report, apiKey: string): Promise<string> {
+  // The SDK blocks browsers by default because a site's own key would be exposed to its
+  // visitors. Here the key belongs to the person who typed it and stays on their device.
+  // The key goes in X-Api-Key: from a browser the API answered "x-api-key header is
+  // required" to the SDK's usual Authorization header (checked on 27 December 2026).
+  const claude = new Anthropic({ apiKey: null, defaultHeaders: { 'X-Api-Key': apiKey }, dangerouslyAllowBrowser: true, timeout: 90_000, maxRetries: 1 });
+  try {
+    return formatNarrative(await writeNarrative(claude, MODEL, findingsText(r)), r);
+  } catch (e) { throw new Error(explain(e)); }
 }
 
-export interface NarrativeJson { sections: { study: string; text: string }[]; impression: string; recommendations: string }
-
-export async function requestNarrative(r: Report): Promise<string> {
-  const res = await fetch(`${SERVER.url}/functions/v1/narrative`, {
-    method: 'POST', headers: { 'content-type': 'application/json', apikey: SERVER.anonKey, authorization: `Bearer ${token}` },
-    body: JSON.stringify({ findings: findingsText(r) }),
-  });
-  if (res.status === 401) token = '';
-  const body = (await res.json().catch(() => ({}))) as Partial<NarrativeJson> & { error?: string };
-  if (!res.ok) throw new Error(body.error ?? `The server answered ${res.status}.`);
-  return formatNarrative(body as NarrativeJson, r);
+function explain(e: unknown): string {
+  if (e instanceof NarrativeError) return e.message;
+  if (e instanceof Anthropic.AuthenticationError && /CORS/.test(e.message)) return 'Your Anthropic organization does not allow requests from a browser. Use a key from another organization, or “Copy prompt”.';
+  if (e instanceof Anthropic.AuthenticationError) return 'Anthropic did not accept the API key. Check it in Settings.';
+  if (e instanceof Anthropic.PermissionDeniedError) return 'This API key is not allowed to do this. Check it in your Anthropic account.';
+  if (e instanceof Anthropic.RateLimitError) return 'The AI service is busy or your limit is reached. Try again in a minute.';
+  if (e instanceof Anthropic.APIConnectionError) return 'Anthropic could not be reached. Check the internet connection.';
+  if (e instanceof Anthropic.BadRequestError && /credit|billing/i.test(e.message)) return 'Your Anthropic account has no credit. Add credit, then try again.';
+  if (e instanceof Anthropic.APIError) return `The AI service answered with an error (${e.status ?? 'unknown'}). Try again later.`;
+  return 'The text could not be written. Try again.';
 }
 
 export function formatNarrative(n: NarrativeJson, r: Report): string {
