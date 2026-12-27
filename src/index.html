@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="%CSP%">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>FalconSight | Ophthalmic Reporting</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦅</text></svg>">
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="site-header">
+  <button class="brand" data-act="home"><span class="logo-icon" aria-hidden="true">🦅</span><span><span class="logo-text">FalconSight</span><small id="version"></small></span></button>
+  <nav aria-label="Main">
+    <button class="nav-btn" data-act="home">Reports</button>
+    <button class="nav-btn accent" data-act="new">+ New report</button>
+    <button class="nav-btn" data-act="settings">Settings</button>
+    <button class="nav-btn" data-act="dark" aria-label="Toggle dark mode">🌓</button>
+  </nav>
+</header>
+<main id="app" tabindex="-1"><p class="muted">Loading…</p></main>
+<div id="printArea"></div>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./ui/app.ts"></script>
+</body>
+</html>

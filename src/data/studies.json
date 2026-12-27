@@ -1,0 +1,2236 @@
+{
+ "studies": [
+  {
+   "id": "ffa",
+   "label": "FFA",
+   "title": "Fundus Fluorescein Angiography",
+   "icon": "🔬",
+   "desc": "Angiographic perfusion, leakage, and vascular mapping",
+   "fields": [
+    {
+     "key": "ffaColor",
+     "id": {
+      "OD": "ffaColor_OD",
+      "OS": "ffaColor_OS"
+     },
+     "label": "Color Fundus Photo",
+     "type": "select",
+     "options": [
+      "Normal — optic disc, macula and vasculature unremarkable",
+      "Optic neuritis — disc edema / inflammatory signs",
+      "Diabetic retinopathy changes",
+      "Hypertensive retinopathy",
+      "Arterial / venous occlusion"
+     ],
+     "normal": "Normal — optic disc, macula and vasculature unremarkable"
+    },
+    {
+     "key": "ffaDiabSigns",
+     "id": {
+      "OD": "ffaDiabSigns_OD",
+      "OS": "ffaDiabSigns_OS"
+     },
+     "label": "Diabetic Signs",
+     "type": "checks",
+     "options": [
+      "Microaneurysms",
+      "Intraretinal hemorrhages",
+      "Hard exudates",
+      "NVD",
+      "NVE",
+      "Cotton-wool spots"
+     ]
+    },
+    {
+     "key": "circulationTime",
+     "id": {
+      "OD": "circulationTime_OD",
+      "OS": "circulationTime_OS"
+     },
+     "label": "Arm-to-Retina Circulation",
+     "type": "select",
+     "options": [
+      "Normal (8–12 sec)",
+      "Mildly delayed (12–18 sec)",
+      "Significantly delayed (>18 sec)"
+     ],
+     "normal": "Normal (8–12 sec)"
+    },
+    {
+     "key": "perfusionStatus",
+     "id": {
+      "OD": "perfusionStatus_OD",
+      "OS": "perfusionStatus_OS"
+     },
+     "label": "Perfusion Status",
+     "type": "select",
+     "options": [
+      "Normal perfusion",
+      "Mild impairment",
+      "Moderate non-perfusion",
+      "Severe non-perfusion"
+     ],
+     "normal": "Normal perfusion"
+    },
+    {
+     "key": "ffaFAZ",
+     "id": {
+      "OD": "ffaFAZ_OD",
+      "OS": "ffaFAZ_OS"
+     },
+     "label": "FAZ Status",
+     "type": "select",
+     "options": [
+      "Normal size and regular contour",
+      "Mildly enlarged",
+      "Enlarged — irregular border",
+      "Markedly enlarged — ischaemic maculopathy",
+      "Capillary disruption at FAZ margin"
+     ],
+     "normal": "Normal size and regular contour"
+    },
+    {
+     "key": "leakage",
+     "id": {
+      "OD": "leakage_OD",
+      "OS": "leakage_OS"
+     },
+     "label": "Macular Leakage / CME",
+     "type": "select",
+     "options": [
+      "None",
+      "Focal macular leakage",
+      "Diffuse macular leakage",
+      "Petaloid perifoveal leakage — CME pattern",
+      "Ink-blot leakage point — CSCR",
+      "Smoke-stack leakage — CSCR",
+      "Pooling within neurosensory detachment",
+      "Active CNV leakage — progressive",
+      "Occult CNV leakage — late diffuse",
+      "Subfoveal CNV leakage"
+     ],
+     "normal": "None"
+    },
+    {
+     "key": "hyperfluorescence",
+     "id": {
+      "OD": "hyperfluorescence_OD",
+      "OS": "hyperfluorescence_OS"
+     },
+     "label": "Hyperfluorescence Type",
+     "type": "select",
+     "options": [
+      "Absent",
+      "Leakage — increases in intensity and size over time",
+      "Staining — increases in intensity, stable in size (scar/drusen)",
+      "Pooling — accumulation in fluid space (CSCR/PED/serous)",
+      "Window defect — early, stable size, no leakage (RPE atrophy)",
+      "Petaloid CME — angiographic cystoid oedema",
+      "Hot disc — disc hyperfluorescence / NVD leakage",
+      "Fern-like / frond-like NVE leakage",
+      "Segmental periphlebitis leakage"
+     ],
+     "normal": "Absent"
+    },
+    {
+     "key": "hypofluorescence",
+     "id": {
+      "OD": "hypofluorescence_OD",
+      "OS": "hypofluorescence_OS"
+     },
+     "label": "Hypofluorescence",
+     "type": "select",
+     "options": [
+      "Absent",
+      "Blocked fluorescence — intraretinal haemorrhage",
+      "Blocked fluorescence — hard exudates / lipid",
+      "Blocked fluorescence — pigment / fibrosis",
+      "Capillary non-perfusion — true vascular absence",
+      "Vascular pruning — peripheral"
+     ],
+     "normal": "Absent"
+    },
+    {
+     "key": "ffaDisc",
+     "id": {
+      "OD": "ffaDisc_OD",
+      "OS": "ffaDisc_OS"
+     },
+     "label": "Disc Findings",
+     "type": "select",
+     "options": [
+      "Normal — no disc leakage",
+      "Hot disc — disc hyperfluorescence (papilloedema / neuritis)",
+      "NVD — active leaking neovascularisation at disc",
+      "Disc staining — late phase (non-leaking)",
+      "Disc pallor / atrophy"
+     ],
+     "normal": "Normal — no disc leakage"
+    },
+    {
+     "key": "ffaPeripheral",
+     "id": {
+      "OD": "ffaPeripheral_OD",
+      "OS": "ffaPeripheral_OS"
+     },
+     "label": "Peripheral Non-Perfusion",
+     "type": "select",
+     "options": [
+      "None",
+      "Mild focal — temporal",
+      "Moderate — temporal quadrant",
+      "Extensive — temporal + other quadrants",
+      "Multi-quadrant extensive non-perfusion",
+      "Sectoral (BRVO wedge pattern)"
+     ],
+     "normal": "None"
+    },
+    {
+     "key": "ffaNVE",
+     "id": {
+      "OD": "ffaNVE_OD",
+      "OS": "ffaNVE_OS"
+     },
+     "label": "Peripheral NVE",
+     "type": "select",
+     "options": [
+      "Absent",
+      "Suspected — subtle frond",
+      "Focal leaking NVE — active",
+      "Extensive leaking NVE fronds",
+      "Sea-fan neovascularisation (sickle)",
+      "Post-treatment inactive NVE — no leakage"
+     ],
+     "normal": "Absent"
+    },
+    {
+     "key": "ffaVasculature",
+     "id": {
+      "OD": "ffaVasculature_OD",
+      "OS": "ffaVasculature_OS"
+     },
+     "label": "Vasculature — Microaneurysms / IRMA / Vasculitis",
+     "type": "select",
+     "options": [
+      "Normal vasculature",
+      "Scattered microaneurysms",
+      "Multiple microaneurysms",
+      "IRMA present",
+      "Venous beading",
+      "Segmental periphlebitis — vasculitis",
+      "Diffuse perivascular leakage — active vasculitis",
+      "Vascular sheathing",
+      "Telangiectasia",
+      "Anastomotic loops / collaterals"
+     ],
+     "normal": "Normal vasculature"
+    },
+    {
+     "key": "ffaLatePhase",
+     "id": {
+      "OD": "ffaLatePhase_OD",
+      "OS": "ffaLatePhase_OS"
+     },
+     "label": "Late-phase Changes",
+     "type": "select",
+     "options": [
+      "None significant",
+      "Progressive leakage increasing in size",
+      "Persistent staining — stable size (scar/disc)",
+      "Late disc hyperfluorescence — hot disc",
+      "Late CNV complex staining",
+      "Late pooling — neurosensory detachment",
+      "Late CME — petaloid pattern"
+     ],
+     "normal": "None significant"
+    },
+    {
+     "key": "ffaDiagnosisSelect",
+     "id": {
+      "OD": "ffaDiagnosisSelect_OD",
+      "OS": "ffaDiagnosisSelect_OS"
+     },
+     "label": "FFA Diagnosis",
+     "type": "select",
+     "options": [
+      "Normal Study",
+      "Mild NPDR",
+      "Moderate NPDR",
+      "Severe NPDR",
+      "Very Severe NPDR (4-2-1 rule)",
+      "Proliferative Diabetic Retinopathy (PDR)",
+      "High-Risk PDR (NVD / extensive NVE)",
+      "Diabetic Macular Edema (DME) — focal",
+      "Diabetic Macular Edema (DME) — diffuse",
+      "Diabetic Macular Ischaemia",
+      "Choroidal Neovascularisation (CNV) — Classic",
+      "Choroidal Neovascularisation (CNV) — Occult",
+      "Choroidal Neovascularisation (CNV) — Mixed",
+      "Wet / Exudative AMD",
+      "Dry AMD — Geographic Atrophy",
+      "Dry AMD — Drusen",
+      "Central Retinal Vein Occlusion (CRVO) — Ischaemic",
+      "Central Retinal Vein Occlusion (CRVO) — Non-ischaemic",
+      "Branch Retinal Vein Occlusion (BRVO)",
+      "Central Retinal Artery Occlusion (CRAO)",
+      "Branch Retinal Artery Occlusion (BRAO)",
+      "Central Serous Chorioretinopathy (CSCR) — Active",
+      "Central Serous Chorioretinopathy (CSCR) — Chronic",
+      "Retinal Vasculitis — Active",
+      "Retinal Vasculitis — Behçet's disease",
+      "Perivasculitis retinae",
+      "Hypertensive Retinopathy",
+      "Optic Disc Oedema / Papilloedema",
+      "Optic Neuritis",
+      "Retinitis Pigmentosa",
+      "Stargardt Disease / Macular Dystrophy",
+      "Sickle Cell Retinopathy",
+      "Angioid Streaks",
+      "Angioid Streaks + CNV",
+      "Choroidal Melanoma",
+      "Toxoplasmic Retinochoroiditis",
+      "Multifocal Choroiditis",
+      "Vogt-Koyanagi-Harada (VKH / Harada)",
+      "Juxta-foveal Telangiectasia (MacTel)",
+      "Myopic CNV"
+     ],
+     "normal": "Normal Study",
+     "manualNormal": true,
+     "role": "diagnosis"
+    },
+    {
+     "key": "ffaSeverity",
+     "id": {
+      "OD": "ffaSeverity_OD",
+      "OS": "ffaSeverity_OS"
+     },
+     "label": "Severity",
+     "type": "select",
+     "options": [
+      "Mild",
+      "Moderate",
+      "Severe",
+      "Very Severe"
+     ]
+    },
+    {
+     "key": "ffaImpression",
+     "id": {
+      "OD": "ffaImpression_OD",
+      "OS": "ffaImpression_OS"
+     },
+     "label": "FFA Impression",
+     "type": "area",
+     "role": "impression",
+     "placeholder": "Angiographic description..."
+    }
+   ]
+  },
+  {
+   "id": "oct",
+   "label": "OCT",
+   "title": "Optical Coherence Tomography",
+   "icon": "🖥️",
+   "desc": "Retinal layers, foveal contour, RPE, and macular structure",
+   "fields": [
+    {
+     "key": "octVMI",
+     "id": {
+      "OD": "octVMI_OD",
+      "OS": "octVMI_OS"
+     },
+     "label": "Vitreomacular Interface",
+     "type": "select",
+     "options": [
+      "Normal — Complete PVD",
+      "Vitreomacular adhesion (VMA)",
+      "Vitreomacular traction (VMT)",
+      "Macular hole — partial thickness",
+      "Macular hole — full thickness",
+      "Epiretinal membrane (ERM)"
+     ],
+     "normal": "Normal — Complete PVD"
+    },
+    {
+     "key": "octFovea",
+     "id": {
+      "OD": "octFovea_OD",
+      "OS": "octFovea_OS"
+     },
+     "label": "Foveal Contour",
+     "type": "select",
+     "options": [
+      "Preserved normal depression",
+      "Distorted",
+      "Flattened",
+      "Atrophic",
+      "Bulging / dome-shaped",
+      "Absent (hole)"
+     ],
+     "normal": "Preserved normal depression"
+    },
+    {
+     "key": "octLayers",
+     "id": {
+      "OD": "octLayers_OD",
+      "OS": "octLayers_OS"
+     },
+     "label": "Intraretinal Findings",
+     "type": "select",
+     "options": [
+      "Normal architecture — no fluid",
+      "Intraretinal cysts — INL layer (CME)",
+      "Intraretinal cysts — OPL layer",
+      "Spongiform / diffuse oedema",
+      "Subretinal fluid (SRF) — subfoveal",
+      "Subretinal fluid (SRF) — extrafoveal",
+      "Subretinal fibrin",
+      "Subretinal haemorrhage — shadowing",
+      "Bacillary layer detachment",
+      "Disorganised inner retinal layers (DRIL)",
+      "Hyperreflective foci — scattered",
+      "Hyperreflective foci — numerous",
+      "Inner retinal thinning / ischaemic atrophy",
+      "Schisis cavities",
+      "Lamellar macular defect",
+      "Outer retinal tubulation (ORT)",
+      "Vitreoschisis"
+     ],
+     "normal": "Normal architecture — no fluid"
+    },
+    {
+     "key": "octPhoto",
+     "id": {
+      "OD": "octPhoto_OD",
+      "OS": "octPhoto_OS"
+     },
+     "label": "Outer Retinal Integrity (EZ / ELM / COST)",
+     "type": "select",
+     "options": [
+      "Intact — EZ, ELM, and COST line preserved",
+      "EZ focally disrupted — subfoveal",
+      "EZ diffusely disrupted",
+      "EZ absent centrally",
+      "ELM disrupted — focal",
+      "ELM disrupted — diffuse",
+      "COST line loss (cone outer segment tips)",
+      "Photoreceptors attenuated — thinning",
+      "Photoreceptors absent — end-stage atrophy"
+     ],
+     "normal": "Intact — EZ, ELM, and COST line preserved"
+    },
+    {
+     "key": "octRPE",
+     "id": {
+      "OD": "octRPE_OD",
+      "OS": "octRPE_OS"
+     },
+     "label": "RPE / PED Status",
+     "type": "select",
+     "options": [
+      "Intact and regular",
+      "Irregular / undulating RPE",
+      "Drusen — small hard",
+      "Drusen — soft confluent",
+      "Drusen — large soft (high-risk)",
+      "Drusenoid PED",
+      "Serous PED — smooth dome-shaped",
+      "Fibrovascular PED — irregular elevation",
+      "Haemorrhagic PED",
+      "Geographic atrophy — focal",
+      "Geographic atrophy — extensive",
+      "RPE disrupted / invaded (CNV)",
+      "RPE atrophy — post-treatment",
+      "RPE mottling"
+     ],
+     "normal": "Intact and regular"
+    },
+    {
+     "key": "octCMT",
+     "id": {
+      "OD": "octCMT_OD",
+      "OS": "octCMT_OS"
+     },
+     "label": "Central Macular Thickness",
+     "type": "text",
+     "unit": "µm",
+     "placeholder": "e.g. 312 µm"
+    },
+    {
+     "key": "octChoroid",
+     "id": {
+      "OD": "octChoroid_OD",
+      "OS": "octChoroid_OS"
+     },
+     "label": "Choroidal Status",
+     "type": "select",
+     "options": [
+      "Normal thickness and appearance",
+      "Thin choroid — myopia / atrophy",
+      "Increased thickness — pachychoroid",
+      "Pachyvessels (dilated outer choroidal vessels) present",
+      "Choroidal neovascular membrane",
+      "Choroidal excavation",
+      "EDI performed — normal"
+     ],
+     "normal": "Normal thickness and appearance"
+    },
+    {
+     "key": "octaFindings",
+     "id": "octaFindings",
+     "label": "OCTA Findings (if available)",
+     "type": "select",
+     "options": [
+      "Normal FAZ",
+      "Enlarged FAZ",
+      "Superficial capillary plexus loss",
+      "Deep capillary plexus loss",
+      "CNV detected — type 1",
+      "CNV detected — type 2",
+      "CNV detected — type 3"
+     ],
+     "normal": "Normal FAZ",
+     "manualNormal": true
+    },
+    {
+     "key": "octFinalDiagnosis",
+     "id": {
+      "OD": "octFinalDiagnosis_OD",
+      "OS": "octFinalDiagnosis_OS"
+     },
+     "label": "OCT Impression",
+     "type": "area",
+     "placeholder": "Impression...",
+     "role": "impression"
+    }
+   ]
+  },
+  {
+   "id": "cfp",
+   "label": "CFP",
+   "title": "Color Fundus Photography",
+   "icon": "📸",
+   "desc": "Disc, macula, vessels, and peripheral fundus documentation",
+   "fields": [
+    {
+     "key": "cfpDisc",
+     "id": {
+      "OD": "cfpDiscOD",
+      "OS": "cfpDiscOS"
+     },
+     "label": "Optic Disc",
+     "type": "select",
+     "options": [
+      "Normal — cup:disc ratio 0.3, sharp margins",
+      "Disc edema",
+      "Pallor (temporal / diffuse)",
+      "Cupping increased (suspicious glaucoma)",
+      "Neovascularization of disc (NVD)",
+      "Tilted disc"
+     ],
+     "normal": "Normal — cup:disc ratio 0.3, sharp margins"
+    },
+    {
+     "key": "cfpMacula",
+     "id": {
+      "OD": "cfpMaculaOD",
+      "OS": "cfpMaculaOS"
+     },
+     "label": "Macula",
+     "type": "select",
+     "options": [
+      "Normal foveal reflex",
+      "Hard exudates — macular threat",
+      "Haemorrhage at macula",
+      "Pigmentary changes",
+      "Macular scar / fibrosis",
+      "Choroidal lesion beneath macula"
+     ],
+     "normal": "Normal foveal reflex"
+    },
+    {
+     "key": "cfpVessels",
+     "id": {
+      "OD": "cfpVesselsOD",
+      "OS": "cfpVesselsOS"
+     },
+     "label": "Retinal Vessels",
+     "type": "select",
+     "options": [
+      "Normal calibre and AV ratio",
+      "AV nipping / nicking",
+      "Arterial attenuation",
+      "Venous dilation and tortuosity",
+      "Neovascularization elsewhere (NVE)",
+      "Silver / copper wiring"
+     ],
+     "normal": "Normal calibre and AV ratio"
+    },
+    {
+     "key": "cfpPeriphery",
+     "id": {
+      "OD": "cfpPeripheryOD",
+      "OS": "cfpPeripheryOS"
+     },
+     "label": "Peripheral Retina",
+     "type": "select",
+     "options": [
+      "No peripheral pathology",
+      "Peripheral haemorrhages",
+      "Lattice degeneration",
+      "Retinal tear / hole",
+      "Peripheral neovascularization",
+      "Vitreous haemorrhage"
+     ],
+     "normal": "No peripheral pathology"
+    },
+    {
+     "key": "cfpImpression",
+     "id": {
+      "OD": "cfpImpressionOD",
+      "OS": "cfpImpressionOS"
+     },
+     "label": "CFP Impression",
+     "type": "area",
+     "placeholder": "e.g. Grade II hypertensive retinopathy",
+     "role": "impression"
+    }
+   ]
+  },
+  {
+   "id": "fundus",
+   "label": "Fundus Exam",
+   "title": "Fundus Examination",
+   "icon": "🩺",
+   "desc": "Clinical slit-lamp or indirect ophthalmoscopy findings",
+   "fields": [
+    {
+     "key": "fundusMedia",
+     "id": {
+      "OD": "fundusMediaOD",
+      "OS": "fundusMediaOS"
+     },
+     "label": "Media Clarity",
+     "type": "select",
+     "options": [
+      "Clear — no media opacity",
+      "Mild cataract",
+      "Dense cataract — limited view",
+      "Vitreous haemorrhage — obscured",
+      "Posterior capsule opacification"
+     ],
+     "normal": "Clear — no media opacity"
+    },
+    {
+     "key": "fundusDiscExam",
+     "id": {
+      "OD": "fundusDiscExamOD",
+      "OS": "fundusDiscExamOS"
+     },
+     "label": "Disc Appearance",
+     "type": "select",
+     "options": [
+      "Normal",
+      "Hyperemic / swollen",
+      "Pale",
+      "Cupped",
+      "Neovascular fronds"
+     ],
+     "normal": "Normal"
+    },
+    {
+     "key": "fundusMaculaExam",
+     "id": {
+      "OD": "fundusMaculaExamOD",
+      "OS": "fundusMaculaExamOS"
+     },
+     "label": "Macular Finding",
+     "type": "select",
+     "options": [
+      "Normal",
+      "Subretinal fluid (SRF) visible",
+      "Haemorrhage",
+      "Exudates",
+      "Fibrovascular membrane",
+      "Macular hole suspected"
+     ],
+     "normal": "Normal"
+    },
+    {
+     "key": "fundusExamNotes",
+     "id": {
+      "OD": "fundusExamNotesOD",
+      "OS": "fundusExamNotesOS"
+     },
+     "label": "Clinical Notes",
+     "type": "area",
+     "placeholder": "OD findings in detail..."
+    },
+    {
+     "key": "fundusMethod",
+     "id": "fundusMethod",
+     "label": "Examination Method",
+     "type": "select",
+     "options": [
+      "Slit-lamp biomicroscopy (+90D lens)",
+      "Binocular indirect ophthalmoscopy (BIO)",
+      "Direct ophthalmoscopy",
+      "3-mirror contact lens"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "optos",
+   "label": "Optos UWF",
+   "title": "Optos Ultra-Widefield Imaging",
+   "icon": "🌐",
+   "desc": "200° panoramic retinal imaging with peripheral findings",
+   "fields": [
+    {
+     "key": "optosQuality",
+     "id": {
+      "OD": "optosQuality_OD",
+      "OS": "optosQuality_OS"
+     },
+     "label": "Image Quality",
+     "type": "select",
+     "options": [
+      "Good — adequate posterior pole and mid-periphery",
+      "Limited — media haze / cataract",
+      "Limited — vitreous haemorrhage",
+      "Limited — eyelid / lash shadowing",
+      "Limited — poor fixation",
+      "Peripheral distortion noted (inherent to UWF)"
+     ],
+     "normal": "Good — adequate posterior pole and mid-periphery"
+    },
+    {
+     "key": "optosDisc",
+     "id": {
+      "OD": "optosDisc_OD",
+      "OS": "optosDisc_OS"
+     },
+     "label": "Optic Disc",
+     "type": "select",
+     "options": [
+      "Normal — pink, sharp margins, normal CDR",
+      "Increased cup-to-disc ratio",
+      "Disc pallor — temporal / diffuse",
+      "Disc swelling / blurred margins",
+      "NVD — neovascularisation at disc",
+      "Peripapillary haemorrhage"
+     ],
+     "normal": "Normal — pink, sharp margins, normal CDR"
+    },
+    {
+     "key": "optosMacula",
+     "id": {
+      "OD": "optosMacula_OD",
+      "OS": "optosMacula_OS"
+     },
+     "label": "Macula",
+     "type": "select",
+     "options": [
+      "Normal — no visible changes",
+      "Hard exudates / lipid deposits",
+      "Cotton-wool spots",
+      "Intraretinal haemorrhages — macular",
+      "Subretinal haemorrhage",
+      "Macular oedema (clinical)",
+      "RPE mottling / atrophy",
+      "Fibrotic scar / disciform",
+      "Pigmentary change"
+     ],
+     "normal": "Normal — no visible changes"
+    },
+    {
+     "key": "optosVessels",
+     "id": {
+      "OD": "optosVessels_OD",
+      "OS": "optosVessels_OS"
+     },
+     "label": "Retinal Vessels",
+     "type": "select",
+     "options": [
+      "Normal calibre and course",
+      "Arteriolar narrowing",
+      "Mild venous tortuosity",
+      "Significant venous tortuosity",
+      "Venous beading",
+      "Vascular sheathing",
+      "AV nipping",
+      "Silver / copper wiring",
+      "Collateral vessels"
+     ],
+     "normal": "Normal calibre and course"
+    },
+    {
+     "key": "optosMidPeriph",
+     "id": {
+      "OD": "optosMidPeriph_OD",
+      "OS": "optosMidPeriph_OS"
+     },
+     "label": "Mid-Peripheral Retina",
+     "type": "select",
+     "options": [
+      "Normal",
+      "Dot-blot haemorrhages — scattered",
+      "Dot-blot haemorrhages — confluent",
+      "Flame-shaped haemorrhages",
+      "Cotton-wool spots",
+      "Hard exudates scattered",
+      "IRMA-like lesions",
+      "Sectoral ischaemic changes"
+     ],
+     "normal": "Normal"
+    },
+    {
+     "key": "optosPerfusion",
+     "id": {
+      "OD": "optosPerfusion_OD",
+      "OS": "optosPerfusion_OS"
+     },
+     "label": "Far Peripheral Perfusion",
+     "type": "select",
+     "options": [
+      "Normal — full peripheral perfusion",
+      "Suspected peripheral non-perfusion — temporal",
+      "Suspected peripheral non-perfusion — inferior",
+      "Suspected peripheral non-perfusion — superior",
+      "Multi-quadrant suspected non-perfusion",
+      "Peripheral non-perfusion — extensive",
+      "Peripheral traction / detachment"
+     ],
+     "normal": "Normal — full peripheral perfusion"
+    },
+    {
+     "key": "optosPathology",
+     "id": {
+      "OD": "optosPathology_OD",
+      "OS": "optosPathology_OS"
+     },
+     "label": "Far Peripheral Pathology",
+     "type": "select",
+     "options": [
+      "None identified",
+      "Peripheral haemorrhages — temporal",
+      "Peripheral haemorrhages — multi-quadrant",
+      "Suspected NVE — subtle frond temporally",
+      "Definite NVE — frond-like complex",
+      "Sea-fan neovascularisation (sickle cell)",
+      "Peripheral vascular sheathing — vasculitis",
+      "PRP laser scars — adequate coverage",
+      "PRP laser scars — incomplete coverage",
+      "Cryotherapy marks",
+      "Lattice degeneration with atrophic holes",
+      "Peripheral retinal breaks",
+      "Retinoschisis",
+      "Bone-spicule pigmentation (RP pattern)",
+      "Cobblestone degeneration"
+     ],
+     "normal": "None identified"
+    },
+    {
+     "key": "optosVitreous",
+     "id": {
+      "OD": "optosVitreous_OD",
+      "OS": "optosVitreous_OS"
+     },
+     "label": "Vitreous",
+     "type": "select",
+     "options": [
+      "Clear",
+      "Vitreous haemorrhage — trace",
+      "Vitreous haemorrhage — moderate",
+      "Vitreous haemorrhage — dense (limits view)",
+      "Posterior vitreous detachment",
+      "Fibrovascular proliferation",
+      "Posterior capsular opacity effect"
+     ],
+     "normal": "Clear"
+    },
+    {
+     "key": "optosImpression",
+     "id": {
+      "OD": "optosImpression_OD",
+      "OS": "optosImpression_OS"
+     },
+     "label": "Optos Impression",
+     "type": "area",
+     "placeholder": "e.g. Extensive peripheral non-perfusion temporally with suspected NVE",
+     "role": "impression"
+    },
+    {
+     "key": "optosMode",
+     "id": "optosMode",
+     "label": "Imaging Mode",
+     "type": "select",
+     "options": [
+      "Color ultra-widefield photo only",
+      "Widefield FA (fluorescein angiography)",
+      "Widefield ICG angiography",
+      "Widefield FA + ICG combined",
+      "Widefield Autofluorescence (AF)",
+      "Widefield FA + Color combined"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wfocta",
+   "label": "WF-OCTA",
+   "title": "Wide-Field OCT Angiography",
+   "icon": "🔭",
+   "desc": "Non-invasive retinal vasculature mapping with flow detection",
+   "fields": [
+    {
+     "key": "octaScan",
+     "id": "octaScan",
+     "label": "Scan Size / Protocol",
+     "type": "select",
+     "options": [
+      "12×12 mm widefield",
+      "15×9 mm widefield",
+      "Montage widefield (merged)",
+      "6×6 mm macular",
+      "3×3 mm macular (high res)",
+      "AngioPlex montage"
+     ]
+    },
+    {
+     "key": "octaSignal",
+     "id": "octaSignal",
+     "label": "Signal Strength / Image Quality",
+     "type": "select",
+     "options": [
+      "Adequate — good signal strength",
+      "Borderline — interpretation with caution",
+      "Poor signal — limited interpretation"
+     ],
+     "normal": "Adequate — good signal strength"
+    },
+    {
+     "key": "octaMotion",
+     "id": "octaMotion",
+     "label": "Motion / Blink Artifact",
+     "type": "select",
+     "options": [
+      "None",
+      "Mild — does not affect interpretation",
+      "Significant — affects peripheral slabs",
+      "Significant — affects interpretation throughout"
+     ],
+     "normal": "None"
+    },
+    {
+     "key": "octaSegmentation",
+     "id": "octaSegmentation",
+     "label": "Segmentation Accuracy",
+     "type": "select",
+     "options": [
+      "Accurate throughout",
+      "Peripheral segmentation error — common in widefield",
+      "Segmentation error over PED — manual adjustment needed",
+      "Segmentation error over CME",
+      "Segmentation error — high myopia",
+      "Significant error — limits interpretation"
+     ],
+     "normal": "Accurate throughout"
+    },
+    {
+     "key": "octaProjection",
+     "id": "octaProjection",
+     "label": "Projection Artifact",
+     "type": "select",
+     "options": [
+      "None identified",
+      "Present — noted in deeper slabs",
+      "Significant — may confound DCP/outer retina slabs"
+     ],
+     "normal": "None identified"
+    },
+    {
+     "key": "octaMontage",
+     "id": "octaMontage",
+     "label": "Montage Alignment (if applicable)",
+     "type": "select",
+     "options": [
+      "N/A — single scan",
+      "Good alignment at junction",
+      "Minor misalignment at junction",
+      "Significant misalignment — limits peripheral assessment"
+     ],
+     "normal": "N/A — single scan",
+     "manualNormal": true
+    },
+    {
+     "key": "octaFAZ_status",
+     "id": {
+      "OD": "octaFAZ_OD_status",
+      "OS": "octaFAZ_OS_status"
+     },
+     "label": "FAZ Size & Contour",
+     "type": "select",
+     "options": [
+      "Normal size and regular contour",
+      "Mildly enlarged — borderline",
+      "Enlarged — irregular border",
+      "Enlarged — capillary disruption at margin",
+      "Markedly enlarged — ischaemic maculopathy"
+     ],
+     "normal": "Normal size and regular contour"
+    },
+    {
+     "key": "octaFAZ",
+     "id": {
+      "OD": "octaFAZ_OD",
+      "OS": "octaFAZ_OS"
+     },
+     "label": "FAZ Area",
+     "type": "text",
+     "unit": "mm²",
+     "placeholder": "e.g. 0.38 mm²"
+    },
+    {
+     "key": "octaSCP",
+     "id": {
+      "OD": "octaSCP_OD",
+      "OS": "octaSCP_OS"
+     },
+     "label": "SCP Slab — Vessel Density",
+     "type": "select",
+     "options": [
+      "Normal — intact capillary network and arcade",
+      "Mildly reduced vessel density",
+      "Focal capillary dropout",
+      "Multifocal rarefaction",
+      "Diffuse reduction in vessel density",
+      "Extensive capillary dropout"
+     ],
+     "normal": "Normal — intact capillary network and arcade"
+    },
+    {
+     "key": "octaSCP_NVE",
+     "id": {
+      "OD": "octaSCP_NVE_OD",
+      "OS": "octaSCP_NVE_OS"
+     },
+     "label": "SCP Slab — NVE / IRMA",
+     "type": "select",
+     "options": [
+      "No neovascularisation — no IRMA",
+      "IRMA present — no neovascularisation",
+      "NVE — flow signal above ILM (vitreoretinal slab)",
+      "NVD — frond-like complex at disc (vitreoretinal slab)",
+      "NVE + NVD both present",
+      "Vessel tortuosity increased"
+     ],
+     "normal": "No neovascularisation — no IRMA"
+    },
+    {
+     "key": "octaDCP",
+     "id": {
+      "OD": "octaDCP_OD",
+      "OS": "octaDCP_OS"
+     },
+     "label": "DCP Slab — Perfusion",
+     "type": "select",
+     "options": [
+      "Normal — uniform flow throughout",
+      "Focal flow void — perifoveal",
+      "Focal flow void — extrafoveal",
+      "Perifoveal capillary rarefaction",
+      "Cyst-associated displacement artifact",
+      "Moderate DCP dropout",
+      "Extensive DCP dropout — deep ischaemia",
+      "Profound DCP injury — DCP ischaemia with preserved SCP"
+     ],
+     "normal": "Normal — uniform flow throughout"
+    },
+    {
+     "key": "octaDCP_MA",
+     "id": {
+      "OD": "octaDCP_MA_OD",
+      "OS": "octaDCP_MA_OS"
+     },
+     "label": "DCP Slab — Microaneurysms / Telangiectasia",
+     "type": "select",
+     "options": [
+      "None",
+      "Microaneurysms present — scattered",
+      "Microaneurysms — multiple",
+      "Telangiectatic vessels — temporal DCP (MacTel pattern)",
+      "Right-angle venules (MacTel Type 2)",
+      "Collateral vessels"
+     ],
+     "normal": "None"
+    },
+    {
+     "key": "octaOuter",
+     "id": {
+      "OD": "octaOuter_OD",
+      "OS": "octaOuter_OS"
+     },
+     "label": "Outer Retina Slab — CNV",
+     "type": "select",
+     "options": [
+      "Normal — no intrinsic flow in outer retina",
+      "Type 1 CNV — sub-RPE network (medusa / tangled pattern)",
+      "Type 2 CNV — defined high-flow network above RPE",
+      "Type 3 CNV / RAP — retinal-choroidal anastomosis",
+      "Polypoidal lesion — abnormal flow beneath PED",
+      "Inactive / mature fibrovascular network — post-treatment",
+      "Outer retinal neovascularisation (MacTel)"
+     ],
+     "normal": "Normal — no intrinsic flow in outer retina"
+    },
+    {
+     "key": "octaCNV_activity",
+     "id": {
+      "OD": "octaCNV_activity_OD",
+      "OS": "octaCNV_activity_OS"
+     },
+     "label": "CNV Activity Signs",
+     "type": "select",
+     "options": [
+      "N/A — no CNV",
+      "Active — dense branching capillaries with peripheral loops",
+      "Active — anastomotic loops and hypointense perilesional halo",
+      "Minimally active — sparse branching without halo",
+      "Inactive / regressed — post anti-VEGF",
+      "Stable mature network — no interval change"
+     ],
+     "normal": "N/A — no CNV"
+    },
+    {
+     "key": "octaCC",
+     "id": {
+      "OD": "octaCC_OD",
+      "OS": "octaCC_OS"
+     },
+     "label": "Choriocapillaris Slab",
+     "type": "select",
+     "options": [
+      "Homogeneous — normal flow",
+      "Focal flow deficits",
+      "Patchy choriocapillaris attenuation",
+      "Geographic flow loss — geographic atrophy pattern",
+      "Diffuse choriocapillaris rarefaction",
+      "Subclinical CNV detected — before exudation"
+     ],
+     "normal": "Homogeneous — normal flow"
+    },
+    {
+     "key": "octaPeripheral",
+     "id": {
+      "OD": "octaPeripheral_OD",
+      "OS": "octaPeripheral_OS"
+     },
+     "label": "Peripheral Non-Perfusion",
+     "type": "select",
+     "options": [
+      "None — full peripheral perfusion",
+      "Mild — focal temporal non-perfusion",
+      "Temporal quadrant — moderate",
+      "Inferotemporal non-perfusion",
+      "Superior quadrant non-perfusion",
+      "Multi-quadrant non-perfusion",
+      "Extensive — high ischaemic index",
+      "Sectoral wedge-shaped (BRVO pattern)",
+      "Diffuse — profound peripheral loss (CRVO pattern)"
+     ],
+     "normal": "None — full peripheral perfusion"
+    },
+    {
+     "key": "octaPeriphNVE",
+     "id": {
+      "OD": "octaPeriphNVE_OD",
+      "OS": "octaPeriphNVE_OS"
+     },
+     "label": "Peripheral NVE / Vascular Anomalies",
+     "type": "select",
+     "options": [
+      "None",
+      "Peripheral IRMA adjacent to ischaemic retina",
+      "Peripheral NVE — flow above ILM confirmed",
+      "Sea-fan neovascularisation (sickle cell pattern)",
+      "Vascular shunts / anastomotic loops",
+      "Venous beading",
+      "Collateral vessels along ischaemic border",
+      "Peripheral telangiectasia",
+      "Regression of NVE post-PRP"
+     ],
+     "normal": "None"
+    },
+    {
+     "key": "octaMacPerfusion",
+     "id": {
+      "OD": "octaMacPerfusion_OD",
+      "OS": "octaMacPerfusion_OS"
+     },
+     "label": "Macular Perfusion Summary",
+     "type": "select",
+     "options": [
+      "Normal macular perfusion",
+      "Reduced SCP vessel density — mildly reduced",
+      "Reduced DCP vessel density — mildly reduced",
+      "Combined SCP + DCP reduction",
+      "Macular ischaemia — DCP predominant",
+      "Severe macular ischaemia — combined SCP + DCP loss",
+      "PAMM pattern — paracentral acute middle maculopathy"
+     ],
+     "normal": "Normal macular perfusion"
+    },
+    {
+     "key": "octaImpression",
+     "id": {
+      "OD": "octaImpression_OD",
+      "OS": "octaImpression_OS"
+     },
+     "label": "WF-OCTA Impression",
+     "type": "area",
+     "placeholder": "e.g. WF-OCTA OD — Vitreoretinal slab: NVE detected (flow above ILM). SCP slab: Extensive capillary dropout. DCP slab: Profound perifoveal rarefaction. FAZ enlarged. Peripheral non-perfusion multi-quadrant. Choriocapillaris: Normal. PDR OD.",
+     "role": "impression"
+    },
+    {
+     "key": "octaComparison",
+     "id": "octaComparison",
+     "label": "Comparison / Treatment Response",
+     "type": "select",
+     "options": [
+      "Stable — no interval change",
+      "Improved — regression of NVE post-PRP",
+      "Improved — CNV regression post anti-VEGF",
+      "Improved — better peripheral perfusion",
+      "Progressed — new NVE detected",
+      "Progressed — increased non-perfusion area",
+      "Progressed — CNV enlargement",
+      "Persistent peripheral ischaemia — unchanged"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pentacam",
+   "label": "Pentacam",
+   "title": "Pentacam / Corneal Topography",
+   "icon": "🔵",
+   "desc": "Anterior segment, corneal curvature, keratometry & pachymetry",
+   "fields": [
+    {
+     "key": "pentaQuality",
+     "id": {
+      "OD": "pentaQuality_OD",
+      "OS": "pentaQuality_OS"
+     },
+     "label": "Scan Quality",
+     "type": "select",
+     "options": [
+      "OK — good acquisition",
+      "Acceptable — minor tear film effect",
+      "Poor — dry eye / tear film irregularity",
+      "Poor — poor fixation / eye movement",
+      "Missing peripheral data"
+     ],
+     "normal": "OK — good acquisition"
+    },
+    {
+     "key": "pentaPattern",
+     "id": {
+      "OD": "pentaPattern_OD",
+      "OS": "pentaPattern_OS"
+     },
+     "label": "Corneal Topography Pattern",
+     "type": "select",
+     "options": [
+      "Regular — symmetric bow-tie (normal)",
+      "Asymmetric bow-tie — mild",
+      "Irregular astigmatism",
+      "Inferior steepening — suspicious",
+      "Inferior steepening — keratoconus pattern",
+      "Keratoconus — forme fruste / subclinical",
+      "Keratoconus — mild (Grade 1)",
+      "Keratoconus — moderate (Grade 2)",
+      "Keratoconus — advanced (Grade 3–4)",
+      "Crab-claw / kissing doves — PMD pattern",
+      "Pellucid marginal degeneration (PMD)",
+      "Central flattening — post-LASIK myopic",
+      "Post-hyperopic LASIK",
+      "Post-PRK topography",
+      "Skewed radial axis"
+     ],
+     "normal": "Regular — symmetric bow-tie (normal)"
+    },
+    {
+     "key": "pentaK1",
+     "id": {
+      "OD": "pentaK1_OD",
+      "OS": "pentaK1_OS"
+     },
+     "label": "K1 (Flat)",
+     "type": "text",
+     "unit": "D",
+     "placeholder": "e.g. 42.5 D @ 180°"
+    },
+    {
+     "key": "pentaK2",
+     "id": {
+      "OD": "pentaK2_OD",
+      "OS": "pentaK2_OS"
+     },
+     "label": "K2 (Steep)",
+     "type": "text",
+     "unit": "D",
+     "placeholder": "e.g. 44.2 D @ 90°"
+    },
+    {
+     "key": "pentaKmax",
+     "id": {
+      "OD": "pentaKmax_OD",
+      "OS": "pentaKmax_OS"
+     },
+     "label": "Kmax (Maximum K)",
+     "type": "text",
+     "unit": "D",
+     "placeholder": "e.g. 47.8 D"
+    },
+    {
+     "key": "pentaPachy",
+     "id": {
+      "OD": "pentaPachy_OD",
+      "OS": "pentaPachy_OS"
+     },
+     "label": "Thinnest Pachymetry",
+     "type": "text",
+     "unit": "µm",
+     "placeholder": "e.g. 498 µm"
+    },
+    {
+     "key": "pentaThinLoc",
+     "id": {
+      "OD": "pentaThinLoc_OD",
+      "OS": "pentaThinLoc_OS"
+     },
+     "label": "Thinnest Point Location",
+     "type": "select",
+     "options": [
+      "Central",
+      "Inferotemporal — decentred",
+      "Inferonasal",
+      "Inferior",
+      "Superior",
+      "Temporal"
+     ]
+    },
+    {
+     "key": "pentaAntElev",
+     "id": {
+      "OD": "pentaAntElev_OD",
+      "OS": "pentaAntElev_OS"
+     },
+     "label": "Anterior Elevation",
+     "type": "select",
+     "options": [
+      "Normal",
+      "Mildly elevated — borderline",
+      "Focally elevated inferiorly — suspicious",
+      "Markedly elevated — ectasia likely"
+     ],
+     "normal": "Normal"
+    },
+    {
+     "key": "pentaPostElev",
+     "id": {
+      "OD": "pentaPostElev_OD",
+      "OS": "pentaPostElev_OS"
+     },
+     "label": "Posterior Elevation (Key Ectasia Marker)",
+     "type": "select",
+     "options": [
+      "Normal",
+      "Mildly elevated — borderline",
+      "Localised inferotemporal protrusion — suspicious for early ectasia",
+      "Markedly elevated — ectasia confirmed",
+      "Inferior displacement — asymmetric"
+     ],
+     "normal": "Normal"
+    },
+    {
+     "key": "pentaPachyProg",
+     "id": {
+      "OD": "pentaPachyProg_OD",
+      "OS": "pentaPachyProg_OS"
+     },
+     "label": "Pachymetric Progression",
+     "type": "select",
+     "options": [
+      "Normal progression profile",
+      "Mildly abnormal — borderline",
+      "Rapid peripheral thinning — abnormal progression",
+      "Significantly abnormal — ectasia risk"
+     ],
+     "normal": "Normal progression profile"
+    },
+    {
+     "key": "pentaBelin",
+     "id": {
+      "OD": "pentaBelin_OD",
+      "OS": "pentaBelin_OS"
+     },
+     "label": "Belin/Ambrosio D-index (BAD-D)",
+     "type": "select",
+     "options": [
+      "Normal (<1.6) — no ectasia",
+      "Suspicious (1.6–2.6) — subclinical ectasia possible",
+      "Abnormal (>2.6) — ectatic disease likely"
+     ],
+     "normal": "Normal (<1.6) — no ectasia",
+     "manualNormal": true
+    },
+    {
+     "key": "pentaBADvalue",
+     "id": {
+      "OD": "pentaBADvalue_OD",
+      "OS": "pentaBADvalue_OS"
+     },
+     "label": "BAD-D Value",
+     "type": "text",
+     "placeholder": "e.g. 1.8"
+    },
+    {
+     "key": "pentaACD",
+     "id": {
+      "OD": "pentaACD_OD",
+      "OS": "pentaACD_OS"
+     },
+     "label": "ACD",
+     "type": "text",
+     "unit": "mm",
+     "placeholder": "e.g. 3.12 mm"
+    },
+    {
+     "key": "pentaRefractive",
+     "id": {
+      "OD": "pentaRefractive_OD",
+      "OS": "pentaRefractive_OS"
+     },
+     "label": "Refractive / Surgical Relevance",
+     "type": "select",
+     "options": [
+      "Suitable for LASIK — no ectasia risk identified",
+      "Caution — borderline — further assessment needed",
+      "Unsuitable for LASIK — ectasia risk",
+      "Cross-linking (CXL) candidate",
+      "Post-CXL — stable, no progression",
+      "Post-CXL — progression noted",
+      "Post-LASIK follow-up — stable"
+     ]
+    },
+    {
+     "key": "pentaImpression",
+     "id": {
+      "OD": "pentaImpression_OD",
+      "OS": "pentaImpression_OS"
+     },
+     "label": "Pentacam Impression",
+     "type": "area",
+     "placeholder": "e.g. Moderate keratoconus OD — Kmax 51.8 D, BAD-D abnormal, inferotemporal posterior elevation",
+     "role": "impression"
+    }
+   ]
+  },
+  {
+   "id": "vf",
+   "label": "Visual Field",
+   "title": "Visual Field Analysis",
+   "icon": "👁️",
+   "desc": "Humphrey / Octopus perimetry — MD, PSD, defect pattern",
+   "fields": [
+    {
+     "key": "vfDevice",
+     "id": "vfDevice",
+     "label": "Perimeter Device",
+     "type": "select",
+     "options": [
+      "Humphrey Field Analyzer (HFA)",
+      "Octopus Perimeter",
+      "Goldmann Perimetry",
+      "Frequency Doubling Technology (FDT)"
+     ]
+    },
+    {
+     "key": "vfStrategy",
+     "id": "vfStrategy",
+     "label": "Test Strategy",
+     "type": "select",
+     "options": [
+      "SITA Standard 24-2",
+      "SITA Fast 24-2",
+      "SITA Standard 30-2",
+      "SITA Standard 10-2",
+      "Full threshold 24-2",
+      "Goldmann III4e"
+     ]
+    },
+    {
+     "key": "vfReliability",
+     "id": {
+      "OD": "vfReliability_OD",
+      "OS": "vfReliability_OS"
+     },
+     "label": "Reliability",
+     "type": "select",
+     "options": [
+      "Reliable — FL <20%, FP <15%, FN <15%",
+      "Borderline reliability",
+      "Unreliable — high fixation losses",
+      "Unreliable — high false positives",
+      "Unreliable — high false negatives"
+     ],
+     "normal": "Reliable — FL <20%, FP <15%, FN <15%"
+    },
+    {
+     "key": "vfMD",
+     "id": {
+      "OD": "vfMD_OD",
+      "OS": "vfMD_OS"
+     },
+     "label": "Mean Deviation (MD)",
+     "type": "text",
+     "unit": "dB",
+     "placeholder": "e.g. -3.2 dB"
+    },
+    {
+     "key": "vfPSD",
+     "id": {
+      "OD": "vfPSD_OD",
+      "OS": "vfPSD_OS"
+     },
+     "label": "Pattern Std Deviation (PSD)",
+     "type": "text",
+     "unit": "dB",
+     "placeholder": "e.g. 4.1 dB"
+    },
+    {
+     "key": "vfGHT",
+     "id": {
+      "OD": "vfGHT_OD",
+      "OS": "vfGHT_OS"
+     },
+     "label": "GHT (Glaucoma Hemifield Test)",
+     "type": "select",
+     "options": [
+      "Within Normal Limits",
+      "Borderline",
+      "Outside Normal Limits",
+      "General Reduction of Sensitivity",
+      "Abnormally High Sensitivity"
+     ],
+     "normal": "Within Normal Limits"
+    },
+    {
+     "key": "vfVFI",
+     "id": {
+      "OD": "vfVFI_OD",
+      "OS": "vfVFI_OS"
+     },
+     "label": "VFI (Visual Field Index)",
+     "type": "text",
+     "unit": "%",
+     "placeholder": "e.g. 92%"
+    },
+    {
+     "key": "vfPattern",
+     "id": {
+      "OD": "vfPattern_OD",
+      "OS": "vfPattern_OS"
+     },
+     "label": "Defect Pattern",
+     "type": "select",
+     "options": [
+      "No significant defect",
+      "Superior arcuate scotoma — glaucoma / RNFL",
+      "Inferior arcuate scotoma — glaucoma / RNFL",
+      "Double arcuate (ring) — glaucoma",
+      "Superior nasal step — respecting horizontal meridian",
+      "Inferior nasal step — respecting horizontal meridian",
+      "Temporal wedge defect",
+      "Paracentral scotoma",
+      "Central scotoma — macula / optic nerve",
+      "Cecocentral scotoma — optic nerve / toxic",
+      "Enlarged blind spot — papilloedema / disc drusen",
+      "Bitemporal hemianopia — chiasmal lesion",
+      "Homonymous hemianopia — right (retrochiasmal)",
+      "Homonymous hemianopia — left (retrochiasmal)",
+      "Superior quadrantanopia",
+      "Inferior quadrantanopia",
+      "Superior altitudinal defect — AAION / NAION",
+      "Inferior altitudinal defect — AAION / NAION",
+      "Generalised depression — diffuse sensitivity loss",
+      "Ring scotoma — retinal dystrophy / RP",
+      "Peripheral constriction — advanced RP / glaucoma",
+      "Tunnel vision — end-stage loss",
+      "Patchy depression — vascular / retinal disease"
+     ],
+     "normal": "No significant defect"
+    },
+    {
+     "key": "vfCorrelation",
+     "id": {
+      "OD": "vfCorrelation_OD",
+      "OS": "vfCorrelation_OS"
+     },
+     "label": "Anatomical Correlation",
+     "type": "select",
+     "options": [
+      "Correlates with inferior RNFL thinning on OCT",
+      "Correlates with superior RNFL thinning on OCT",
+      "Correlates with diffuse RNFL thinning on OCT",
+      "Correlates with macular disease on OCT",
+      "Consistent with glaucomatous optic neuropathy",
+      "Consistent with optic neuritis",
+      "Consistent with ischaemic optic neuropathy",
+      "Consistent with chiasmal lesion — requires MRI",
+      "Consistent with retrochiasmal pathway lesion",
+      "Consistent with retinal dystrophy / RP",
+      "No structural correlate — interpret with caution"
+     ]
+    },
+    {
+     "key": "vfSeverity",
+     "id": {
+      "OD": "vfSeverity_OD",
+      "OS": "vfSeverity_OS"
+     },
+     "label": "Severity",
+     "type": "select",
+     "options": [
+      "Mild (MD better than -6 dB)",
+      "Moderate (MD -6 to -12 dB)",
+      "Severe (MD worse than -12 dB)",
+      "End-stage — residual central island only"
+     ]
+    },
+    {
+     "key": "vfProgression",
+     "id": {
+      "OD": "vfProgression_OD",
+      "OS": "vfProgression_OS"
+     },
+     "label": "Progression (if serial fields)",
+     "type": "select",
+     "options": [
+      "Stable — no interval change",
+      "Progressive enlargement of defect",
+      "Progressive deepening of scotoma",
+      "Fluctuating — test-retest variability",
+      "Improved — treatment response"
+     ]
+    },
+    {
+     "key": "vfImpression",
+     "id": {
+      "OD": "vfImpression_OD",
+      "OS": "vfImpression_OS"
+     },
+     "label": "VF Impression",
+     "type": "area",
+     "placeholder": "e.g. Reliable 24-2 SITA — superior arcuate scotoma with nasal step, MD -8.4 dB, consistent with moderate glaucomatous VF loss",
+     "role": "impression"
+    }
+   ]
+  },
+  {
+   "id": "octdisc",
+   "label": "OCT Disc",
+   "title": "OCT Optic Disc & RNFL",
+   "icon": "💿",
+   "desc": "Retinal nerve fibre layer thickness, disc parameters & glaucoma analysis",
+   "fields": [
+    {
+     "key": "octdiscDevice",
+     "id": "octdiscDevice",
+     "label": "OCT Device",
+     "type": "select",
+     "options": [
+      "Cirrus HD-OCT (Zeiss)",
+      "Spectralis OCT (Heidelberg)",
+      "RTVue (Optovue)",
+      "Topcon DRI OCT Triton"
+     ]
+    },
+    {
+     "key": "octdiscProtocol",
+     "id": "octdiscProtocol",
+     "label": "Scan Protocol",
+     "type": "select",
+     "options": [
+      "Optic Disc Cube 200×200",
+      "Optic Disc Cube 512×128",
+      "RNFL 3.46 circle scan",
+      "Disc + RNFL combined",
+      "Glaucoma Module Premium Edition (GMPE)"
+     ]
+    },
+    {
+     "key": "octdiscRNFL",
+     "id": {
+      "OD": "octdiscRNFL_OD",
+      "OS": "octdiscRNFL_OS"
+     },
+     "label": "Average RNFL Thickness",
+     "type": "text",
+     "unit": "µm",
+     "placeholder": "e.g. 78 µm"
+    },
+    {
+     "key": "octdiscRNFLClass",
+     "id": {
+      "OD": "octdiscRNFLClass_OD",
+      "OS": "octdiscRNFLClass_OS"
+     },
+     "label": "RNFL Classification",
+     "type": "select",
+     "options": [
+      "Within Normal Limits (green)",
+      "Borderline (yellow)",
+      "Outside Normal Limits (red)"
+     ],
+     "normal": "Within Normal Limits (green)"
+    },
+    {
+     "key": "octdiscSup",
+     "id": {
+      "OD": "octdiscSup_OD",
+      "OS": "octdiscSup_OS"
+     },
+     "label": "Superior RNFL",
+     "type": "text",
+     "unit": "µm",
+     "placeholder": "e.g. 95 µm"
+    },
+    {
+     "key": "octdiscInf",
+     "id": {
+      "OD": "octdiscInf_OD",
+      "OS": "octdiscInf_OS"
+     },
+     "label": "Inferior RNFL",
+     "type": "text",
+     "unit": "µm",
+     "placeholder": "e.g. 88 µm"
+    },
+    {
+     "key": "octdiscTemp",
+     "id": {
+      "OD": "octdiscTemp_OD",
+      "OS": "octdiscTemp_OS"
+     },
+     "label": "Temporal RNFL",
+     "type": "text",
+     "unit": "µm",
+     "placeholder": "e.g. 68 µm"
+    },
+    {
+     "key": "octdiscNas",
+     "id": {
+      "OD": "octdiscNas_OD",
+      "OS": "octdiscNas_OS"
+     },
+     "label": "Nasal RNFL",
+     "type": "text",
+     "unit": "µm",
+     "placeholder": "e.g. 72 µm"
+    },
+    {
+     "key": "octdiscArea",
+     "id": {
+      "OD": "octdiscArea_OD",
+      "OS": "octdiscArea_OS"
+     },
+     "label": "Disc Area",
+     "type": "text",
+     "unit": "mm²",
+     "placeholder": "e.g. 2.01 mm²"
+    },
+    {
+     "key": "octdiscCDR",
+     "id": {
+      "OD": "octdiscCDR_OD",
+      "OS": "octdiscCDR_OS"
+     },
+     "label": "Cup/Disc Ratio",
+     "type": "text",
+     "placeholder": "e.g. 0.65"
+    },
+    {
+     "key": "octdiscRim",
+     "id": {
+      "OD": "octdiscRim_OD",
+      "OS": "octdiscRim_OS"
+     },
+     "label": "Rim Area",
+     "type": "text",
+     "unit": "mm²",
+     "placeholder": "e.g. 1.12 mm²"
+    },
+    {
+     "key": "octdiscGCC",
+     "id": {
+      "OD": "octdiscGCC_OD",
+      "OS": "octdiscGCC_OS"
+     },
+     "label": "GCC / GCA (if available)",
+     "type": "select",
+     "options": [
+      "Within Normal Limits",
+      "Borderline thinning",
+      "Significant thinning — superior",
+      "Significant thinning — inferior",
+      "Diffuse thinning"
+     ],
+     "normal": "Within Normal Limits",
+     "manualNormal": true
+    },
+    {
+     "key": "octdiscTSNIT",
+     "id": {
+      "OD": "octdiscTSNIT_OD",
+      "OS": "octdiscTSNIT_OS"
+     },
+     "label": "TSNIT / Quadrant Pattern",
+     "type": "select",
+     "options": [
+      "Normal TSNIT pattern",
+      "Superior RNFL thinning",
+      "Inferior RNFL thinning",
+      "Superotemporal thinning",
+      "Inferotemporal thinning",
+      "Diffuse RNFL thinning",
+      "Double arcuate thinning (superior + inferior)"
+     ],
+     "normal": "Normal TSNIT pattern"
+    },
+    {
+     "key": "octdiscImpression",
+     "id": {
+      "OD": "octdiscImpression_OD",
+      "OS": "octdiscImpression_OS"
+     },
+     "label": "OCT Disc Impression",
+     "type": "area",
+     "placeholder": "e.g. RNFL thinning superotemporal OD consistent with early glaucomatous damage",
+     "role": "impression"
+    }
+   ]
+  },
+  {
+   "id": "usbscan",
+   "label": "US B-Scan",
+   "title": "Ocular Ultrasound B-Scan",
+   "icon": "📡",
+   "desc": "Posterior segment, vitreous, retina & choroid — 10 MHz probe",
+   "fields": [
+    {
+     "key": "usbDevice",
+     "id": "usbDevice",
+     "label": "Probe Frequency",
+     "type": "select",
+     "options": [
+      "10 MHz B-mode (standard posterior)",
+      "8 MHz B-mode",
+      "20 MHz (high-resolution anterior/posterior)"
+     ]
+    },
+    {
+     "key": "usbGain",
+     "id": "usbGain",
+     "label": "Gain Setting",
+     "type": "select",
+     "options": [
+      "Standard gain",
+      "Low gain (high-reflective lesions)",
+      "High gain (low-reflective lesions)",
+      "Multiple gain settings used"
+     ]
+    },
+    {
+     "key": "usbVitreous",
+     "id": {
+      "OD": "usbVitreous_OD",
+      "OS": "usbVitreous_OS"
+     },
+     "label": "Vitreous",
+     "type": "select",
+     "options": [
+      "Clear — no vitreous opacities",
+      "Fine vitreous opacities (syneresis)",
+      "Moderate vitreous opacities",
+      "Dense vitreous haemorrhage",
+      "Organised vitreous membranes",
+      "Fibrovascular proliferation",
+      "Posterior vitreous detachment (PVD)",
+      "Vitreous detachment — incomplete"
+     ],
+     "normal": "Clear — no vitreous opacities"
+    },
+    {
+     "key": "usbRetina",
+     "id": {
+      "OD": "usbRetina_OD",
+      "OS": "usbRetina_OS"
+     },
+     "label": "Retinal Status",
+     "type": "select",
+     "options": [
+      "Attached — no detachment",
+      "Rhegmatogenous RD — partial",
+      "Rhegmatogenous RD — total",
+      "Tractional RD — partial",
+      "Tractional RD — involving macula",
+      "Exudative / serous RD",
+      "Combined tractional + rhegmatogenous RD",
+      "Retinoschisis"
+     ],
+     "normal": "Attached — no detachment"
+    },
+    {
+     "key": "usbChoroid",
+     "id": {
+      "OD": "usbChoroid_OD",
+      "OS": "usbChoroid_OS"
+     },
+     "label": "Choroidal Status",
+     "type": "select",
+     "options": [
+      "Normal",
+      "Choroidal detachment — peripheral",
+      "Choroidal detachment — extensive",
+      "Choroidal thickening",
+      "Choroidal mass / lesion",
+      "Choroidal excavation"
+     ],
+     "normal": "Normal"
+    },
+    {
+     "key": "usbPosterior",
+     "id": {
+      "OD": "usbPosterior_OD",
+      "OS": "usbPosterior_OS"
+     },
+     "label": "Posterior Pole",
+     "type": "select",
+     "options": [
+      "Normal posterior pole",
+      "Disc elevation / papilledema",
+      "Posterior staphyloma",
+      "Macular lesion / mass",
+      "Subretinal haemorrhage",
+      "Sub-retinal mass",
+      "Optic nerve head drusen"
+     ],
+     "normal": "Normal posterior pole"
+    },
+    {
+     "key": "usbMass",
+     "id": {
+      "OD": "usbMass_OD",
+      "OS": "usbMass_OS"
+     },
+     "label": "Intraocular Mass",
+     "type": "select",
+     "options": [
+      "None detected",
+      "Hyperreflective mass — anterior",
+      "Hyperreflective mass — posterior",
+      "Low-reflective mass (melanoma pattern)",
+      "Medium-reflective mass",
+      "Calcified lesion (retinoblastoma pattern)",
+      "Haemorrhagic mass"
+     ],
+     "normal": "None detected"
+    },
+    {
+     "key": "usbAxialLength",
+     "id": {
+      "OD": "usbAxialLength_OD",
+      "OS": "usbAxialLength_OS"
+     },
+     "label": "Axial Length",
+     "type": "text",
+     "unit": "mm",
+     "placeholder": "e.g. 23.5 mm"
+    },
+    {
+     "key": "usbImpression",
+     "id": {
+      "OD": "usbImpression_OD",
+      "OS": "usbImpression_OS"
+     },
+     "label": "US B-Scan Impression",
+     "type": "area",
+     "placeholder": "e.g. Total RD with funnel-shaped configuration, attached at disc and ora — OD. Vitreous haemorrhage with fibrovascular proliferation.",
+     "role": "impression"
+    }
+   ]
+  },
+  {
+   "id": "ubm",
+   "label": "UBM",
+   "title": "Ultrasound Biomicroscopy (UBM)",
+   "icon": "🔊",
+   "desc": "Anterior segment, angle, iris, ciliary body & zonules — 50 MHz probe",
+   "fields": [
+    {
+     "key": "ubmDevice",
+     "id": "ubmDevice",
+     "label": "UBM Device",
+     "type": "select",
+     "options": [
+      "50 MHz UBM (standard)",
+      "35 MHz UBM",
+      "Visante OCT (AS-OCT)",
+      "Pentacam + UBM combined"
+     ]
+    },
+    {
+     "key": "ubmPositions",
+     "id": "ubmPositions",
+     "label": "Scan Positions",
+     "type": "select",
+     "options": [
+      "All 4 quadrants (12, 3, 6, 9 o'clock)",
+      "Superior and inferior only",
+      "Nasal and temporal only",
+      "Targeted — area of interest"
+     ]
+    },
+    {
+     "key": "ubmAngle",
+     "id": {
+      "OD": "ubmAngle_OD",
+      "OS": "ubmAngle_OS"
+     },
+     "label": "Anterior Chamber Angle",
+     "type": "select",
+     "options": [
+      "Open angle — normal configuration",
+      "Narrow angle — grade 1 (Shaffer)",
+      "Narrow angle — grade 2 (Shaffer)",
+      "Occludable angle — grade 3",
+      "Closed angle — appositional",
+      "Closed angle — synechial",
+      "Asymmetric angles"
+     ],
+     "normal": "Open angle — normal configuration"
+    },
+    {
+     "key": "ubmIris",
+     "id": {
+      "OD": "ubmIris_OD",
+      "OS": "ubmIris_OS"
+     },
+     "label": "Iris Configuration",
+     "type": "select",
+     "options": [
+      "Flat — normal",
+      "Plateau iris configuration",
+      "Iris bombe",
+      "Posterior iris bowing",
+      "Iris cyst",
+      "Iris mass / lesion",
+      "Iridodialysis",
+      "Iris atrophy"
+     ],
+     "normal": "Flat — normal"
+    },
+    {
+     "key": "ubmCiliaryBody",
+     "id": {
+      "OD": "ubmCiliaryBody_OD",
+      "OS": "ubmCiliaryBody_OS"
+     },
+     "label": "Ciliary Body",
+     "type": "select",
+     "options": [
+      "Normal size and position",
+      "Ciliary body cysts",
+      "Ciliary body mass / lesion",
+      "Ciliary body rotation (anterior)",
+      "Ciliary body detachment",
+      "Ciliary body band narrow"
+     ],
+     "normal": "Normal size and position"
+    },
+    {
+     "key": "ubmZonules",
+     "id": {
+      "OD": "ubmZonules_OD",
+      "OS": "ubmZonules_OS"
+     },
+     "label": "Zonules",
+     "type": "select",
+     "options": [
+      "Intact and symmetric",
+      "Focal zonular weakness",
+      "Zonular dialysis",
+      "Pseudoexfoliation deposits on zonules",
+      "Not visualised"
+     ],
+     "normal": "Intact and symmetric"
+    },
+    {
+     "key": "ubmLens",
+     "id": {
+      "OD": "ubmLens_OD",
+      "OS": "ubmLens_OS"
+     },
+     "label": "Lens / IOL Position",
+     "type": "select",
+     "options": [
+      "Normal lens position",
+      "IOL — well centred",
+      "IOL — decentred / tilted",
+      "Lens subluxation",
+      "Lens dislocation",
+      "Phakic IOL (PIOL) — normal position",
+      "PIOL — vault assessment"
+     ],
+     "normal": "Normal lens position"
+    },
+    {
+     "key": "ubmSupraciliary",
+     "id": {
+      "OD": "ubmSupraciliary_OD",
+      "OS": "ubmSupraciliary_OS"
+     },
+     "label": "Supraciliary Space",
+     "type": "select",
+     "options": [
+      "No effusion",
+      "Mild supraciliary effusion",
+      "Moderate supraciliary effusion",
+      "Extensive supraciliary effusion"
+     ],
+     "normal": "No effusion"
+    },
+    {
+     "key": "ubmACD",
+     "id": {
+      "OD": "ubmACD_OD",
+      "OS": "ubmACD_OS"
+     },
+     "label": "AOD500 / ACD (UBM)",
+     "type": "text",
+     "placeholder": "e.g. AOD500: 0.18 mm, ACA: 22°"
+    },
+    {
+     "key": "ubmTIA",
+     "id": {
+      "OD": "ubmTIA_OD",
+      "OS": "ubmTIA_OS"
+     },
+     "label": "Trabecular-Iris Angle",
+     "type": "text",
+     "placeholder": "e.g. TIA: 18° superiorly"
+    },
+    {
+     "key": "ubmImpression",
+     "id": {
+      "OD": "ubmImpression_OD",
+      "OS": "ubmImpression_OS"
+     },
+     "label": "UBM Impression",
+     "type": "area",
+     "placeholder": "e.g. Plateau iris configuration OD with narrow angles superiorly. No peripheral anterior synechiae. Ciliary body rotation contributing to angle narrowing.",
+     "role": "impression"
+    }
+   ]
+  }
+ ],
+ "treatment": [
+  {
+   "key": "tttPrimary",
+   "id": "tttPrimary",
+   "label": "Primary Treatment",
+   "type": "select",
+   "options": [
+    "Intravitreal Anti-VEGF injection",
+    "Intravitreal Steroid (Dexamethasone implant)",
+    "Focal / Grid Laser photocoagulation",
+    "Panretinal photocoagulation (PRP)",
+    "Photodynamic therapy (PDT)",
+    "Vitreoretinal surgery (PPV)",
+    "Observation / Watchful waiting",
+    "Medical management only"
+   ]
+  },
+  {
+   "key": "tttAntiVEGF",
+   "id": "tttAntiVEGF",
+   "label": "Anti-VEGF Agent (if applicable)",
+   "type": "select",
+   "options": [
+    "Ranibizumab (Lucentis) 0.5 mg",
+    "Bevacizumab (Avastin) 1.25 mg",
+    "Aflibercept (Eylea) 2.0 mg",
+    "Faricimab (Vabysmo)",
+    "Brolucizumab (Beovu)"
+   ]
+  },
+  {
+   "key": "tttProtocol",
+   "id": "tttProtocol",
+   "label": "Treatment Protocol",
+   "type": "select",
+   "options": [
+    "Loading phase (3 monthly injections)",
+    "Pro Re Nata (PRN)",
+    "Treat-and-Extend (T&E)",
+    "Fixed monthly dosing",
+    "Single session"
+   ]
+  },
+  {
+   "key": "tttFollowUp",
+   "id": "tttFollowUp",
+   "label": "Follow-up Interval",
+   "type": "select",
+   "options": [
+    "1 week",
+    "2 weeks",
+    "1 month",
+    "6 weeks",
+    "2 months",
+    "3 months",
+    "6 months"
+   ]
+  },
+  {
+   "key": "tttSystemic",
+   "id": "tttSystemic",
+   "label": "Systemic Referral",
+   "type": "select",
+   "options": [
+    "Endocrinology (DM control)",
+    "Cardiology (HTN / CVD)",
+    "Neurology",
+    "Oncology",
+    "Internal Medicine"
+   ]
+  },
+  {
+   "key": "tttSupple",
+   "id": "tttSupple",
+   "label": "Supplemental Treatment",
+   "type": "select",
+   "options": [
+    "AREDS2 vitamins (dry AMD)",
+    "Low vision aid referral",
+    "Topical NSAID drops",
+    "Systemic immunosuppression"
+   ]
+  }
+ ]
+}
