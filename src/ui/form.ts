@@ -8,6 +8,8 @@ const OTHER = '__other__';
 
 export function control(f: Field, id: string, value: string, label: string): Raw {
   const dom = `f-${id}`;
+  // The examples are written for the right eye.
+  const hint = (f.placeholder ?? '').replace(/\bOD\b/g, /_OS(_|$)/.test(id) ? 'OS' : 'OD');
   if (f.type === 'checks') {
     const on = value.split(', ').filter(Boolean);
     return html`<fieldset class="field checks"><legend>${label}</legend>${f.options!.map(o => html`<label><input type="checkbox" data-check="${id}" value="${o}" ${on.includes(o) && 'checked'}> ${o}</label>`)}</fieldset>`;
@@ -16,8 +18,8 @@ export function control(f: Field, id: string, value: string, label: string): Raw
     ? html`<select id="${dom}" data-id="${id}"><option value="">— Not recorded —</option>${value && !f.options!.includes(value) && html`<option selected>${value}</option>`}
         ${f.options!.map(o => html`<option ${o === value && 'selected'}>${o}</option>`)}<option value="${OTHER}">Other — type it…</option></select>`
     : f.type === 'area'
-      ? html`<textarea id="${dom}" data-id="${id}" rows="3" placeholder="${f.placeholder ?? ''}">${value}</textarea>`
-      : html`<input id="${dom}" data-id="${id}" type="text" autocomplete="off" value="${value}" placeholder="${f.placeholder ?? ''}">`;
+      ? html`<textarea id="${dom}" data-id="${id}" rows="3" placeholder="${hint}">${value}</textarea>`
+      : html`<input id="${dom}" data-id="${id}" type="text" autocomplete="off" value="${value}" placeholder="${hint}">`;
   return html`<div class="field ${f.type === 'area' && 'wide'}"><label for="${dom}">${label}${f.unit && ` (${f.unit})`}</label>${body}</div>`;
 }
 
