@@ -62,6 +62,13 @@ export class Store {
   }
   saveSettings = (v: Settings) => this.tx('meta', 'readwrite', s => s.put(structuredClone(v), 'settings')).then(() => undefined);
 
+  /** The doctor's own Anthropic key. Kept apart from the settings and never put in a backup. */
+  aiKey = async () => (await this.tx<string | undefined>('meta', 'readonly', s => s.get('aiKey'))) ?? '';
+  async saveAiKey(key: string): Promise<void> {
+    if (key) await this.tx('meta', 'readwrite', s => s.put(key, 'aiKey'));
+    else await this.tx('meta', 'readwrite', s => s.delete('aiKey'));
+  }
+
   /** Adds reports from a backup. A final report already here is never replaced;
    *  otherwise the most recently updated copy wins. */
   async merge(reports: Report[]): Promise<{ added: number; updated: number; kept: number }> {
@@ -78,7 +85,7 @@ export class Store {
   /** One-time import of data left by v13 and earlier. The old copy is left in place. */
   async migrate(ls: Storage): Promise<{ imported: number; skipped: number; hadKey: boolean } | null> {
     const hadKey = ls.getItem(LEGACY_KEY) !== null;
-    ls.removeItem(LEGACY_KEY); // the API key must not live in the browser
+    ls.removeItem(LEGACY_KEY); // the old version could send this key through a third-party proxy
     if (await this.tx('meta', 'readonly', s => s.get('migrated'))) return null;
     const { reports, skipped } = readLegacy(ls);
     await this.merge(reports);
